@@ -1,8 +1,8 @@
-# Spec 0001 — Foundation tasks
+# Spec 0001: Foundation tasks
 
 Ordered task list for the first 2-3 PRs after the scaffold.
 
-## PR 1 — package skeleton plus supplier graph schema
+## PR 1: package skeleton plus supplier graph schema
 
 - [ ] Add `pyproject.toml` declaring `mtpsi` and CLI entry.
 - [ ] Add `src/mtpsi/__init__.py` with `__version__`.
@@ -17,7 +17,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
       `tests/test_canonicalize.py`.
 - [ ] Add `decisions/DEC-PSI-001-protocol-choice.md`.
 
-## PR 2 — traverser plus baseline PSI
+## PR 2: traverser plus baseline PSI
 
 - [ ] Add `src/mtpsi/graph/traverse.py` returning the SPOF set.
 - [ ] Add `tests/test_traverse.py` against the OEM fixtures.
@@ -34,7 +34,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `scripts/voice_lint.py`,
       `scripts/validate_schemas.py`.
 
-## PR 3 — ECDH-based PSI plus leakage gate
+## PR 3: ECDH-based PSI plus leakage gate
 
 - [ ] Add `src/mtpsi/psi/dh_based.py`.
 - [ ] Add `tests/test_dh_based_psi.py` asserting agreement with

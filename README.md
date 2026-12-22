@@ -1,8 +1,8 @@
 # multitier-psi
 
 Two chipmakers each have a list of suppliers they can't replace. Neither will show
-the other its list. Run the intersection and exactly one name comes back — phoenix
-substrates in Taiwan, a single source for both — and nothing else crosses the wire.
+the other its list. Run the intersection and exactly one name comes back: phoenix
+substrates in Taiwan, a single source for both, and nothing else crosses the wire.
 
 ## What it does
 
@@ -15,7 +15,7 @@ hand over.
 multitier-psi runs that comparison without the handover. It maps each party's local
 supplier names to agreed canonical ids, walks the tier-2 and tier-3 dependencies to
 build each party's single-source set, and intersects the two sets. The dh_based mode
-returns only the overlap — the one shared single-source supplier — while each side's
+returns only the overlap (the one shared single-source supplier), while each side's
 own list stays private. On the committed fixtures, oem_a carries four single-source
 suppliers and oem_b carries two; the intersection reveals one and hides the other
 five, but only from a party that submits its honest set. The canonical dictionary is
@@ -83,13 +83,13 @@ main file: streamlit_app.py
 
 multitier-psi is the privacy layer over the supplier graph the other repos draw:
 
-- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) —
+- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map):
   the public semiconductor supplier graph these tier-2/tier-3 dependencies are shaped
   like.
-- [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar) — scores the
+- [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar): scores the
   chokepoints a shared single-source supplier turns into.
 - [mcp-security-lab](https://github.com/AthenaTheOwl/mcp-security-lab) /
-  [agent-notary-layer](https://github.com/AthenaTheOwl/agent-notary-layer) — the same
+  [agent-notary-layer](https://github.com/AthenaTheOwl/agent-notary-layer), the same
   leakage-boundary discipline applied to agents instead of supplier sets.
 
 ## Run
