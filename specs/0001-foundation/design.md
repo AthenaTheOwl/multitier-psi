@@ -1,4 +1,4 @@
-# Spec 0001 — Foundation design
+# Spec 0001: Foundation design
 
 ## Shape
 
@@ -11,26 +11,26 @@ reference implementation).
 
 ### Graph layer (`src/mtpsi/graph/`)
 
-- `loader.py` — reads a JSON supplier graph; validates against
+- `loader.py`: reads a JSON supplier graph; validates against
   `schemas/supplier_graph.schema.json`; returns a `SupplierGraph`
   object.
-- `canonicalize.py` — given a `SupplierGraph` and the canonical
+- `canonicalize.py`: given a `SupplierGraph` and the canonical
   dictionary at `data/canonical_supplier_dict.json`, fills in
   `canonical_id` on every supplier node that has a known mapping.
   Nodes without a mapping are excluded from PSI (logged separately).
-- `traverse.py` — enumerates SPOFs. A supplier is a SPOF when no
+- `traverse.py`: enumerates SPOFs. A supplier is a SPOF when no
   in-graph substitute path exists for any component it supplies.
   Returns the set of canonical-ids that are SPOFs for the party.
 
 ### PSI layer (`src/mtpsi/psi/`)
 
-- `protocol.py` — dataclasses for protocol messages
+- `protocol.py`: dataclasses for protocol messages
   (`HelloMessage`, `RoundOneMessage`, `RoundTwoMessage`,
   `IntersectionResultMessage`).
-- `baseline.py` — plaintext set-intersection. Both parties send
+- `baseline.py`: plaintext set-intersection. Both parties send
   their sets in clear; the runtime computes `|A & B|`. For testing
   only.
-- `dh_based.py` — ECDH-based PSI:
+- `dh_based.py`: ECDH-based PSI:
   - Both parties hash each canonical-id to a curve point.
   - Party A multiplies each point by secret `a`, sends to B.
   - Party B multiplies each received point by secret `b`, returns.
@@ -41,7 +41,7 @@ reference implementation).
 
 ### Transport (`src/mtpsi/transport/`)
 
-- `sockets.py` — plain TCP sockets for the two-party reference
+- `sockets.py`: plain TCP sockets for the two-party reference
   runtime. Localhost only in v0; TLS termination is the operator's
   problem outside this repo.
 
